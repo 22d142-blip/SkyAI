@@ -16,8 +16,20 @@ from app.services.persistence.chat_history_repository import ChatHistoryReposito
 from app.services.query.nlu_service import QueryUnderstandingService
 
 settings = get_settings()
-extra_origins = [origin.strip() for origin in settings.frontend_origins.split(",") if origin.strip()]
-allowed_origins = [settings.frontend_origin, "http://localhost:5173", "http://127.0.0.1:5173", *extra_origins]
+
+def _normalize_origin(origin: str) -> str:
+    return origin.strip().rstrip("/")
+
+
+extra_origins = [_normalize_origin(origin) for origin in settings.frontend_origins.split(",") if origin.strip()]
+allowed_origins = list(
+    {
+        _normalize_origin(settings.frontend_origin),
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        *extra_origins,
+    }
+)
 
 app = FastAPI(title=settings.app_name, version="1.0.0")
 app.add_middleware(
