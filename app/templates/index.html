@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <div class="header">
+          <h1>{{ app_name }}</h1>
+          <p>Founder-grade intelligence over monday.com Deals + Work Orders</p>
+        </div>
+        <div id="chat" class="chat"></div>
+        <form id="chat-form" class="composer">
+          <input id="question" placeholder="Ask: How's energy sector pipeline this quarter?" required />
+          <button type="submit">Analyze</button>
+        </form>
+      </section>
+      <section class="panel metrics">
+        <h2>Key Metrics</h2>
+        <pre id="metrics-output">No query yet.</pre>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+  </html>
