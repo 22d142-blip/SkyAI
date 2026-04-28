@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     mongodb_database_name: str = "monday_bi_agent"
     chat_history_collection_name: str = "chat_history"
     frontend_origin: str = "http://localhost:5173"
+    frontend_origins: str = ""
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
